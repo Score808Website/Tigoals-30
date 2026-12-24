@@ -336,19 +336,29 @@ if ('serviceWorker' in navigator) {
   </section>
   <!-- Konten Semua -->
 </div>
-<div class="tab-content" id="live" style='display: none;'>
 
+<div class="tab-content" id="live" style="display:none;">
   <section id="highlight" aria-labelledby="highlight-title">
-    <h2 class="seo-section-title" id="highlight-title">Highlight dan Hasil Pertandingan</h2>
+
+    <h2 class="seo-section-title" id="highlight-title">
+      Highlight dan Hasil Pertandingan
+    </h2>
+
     <p class="seo-section-desc">
-      Tonton cuplikan gol dan hasil akhir pertandingan terbaru dari
+      Cuplikan pertandingan dan hasil akhir dari berbagai
       kompetisi sepak bola dunia.
     </p>
-    <!-- <section id="highlight-container"> lama Anda tetap di sini -->
+
+    <!-- CONTAINER WAJIB ADA -->
+    <div id="highlight-container" aria-live="polite">
+      <div class="loading-box">
+        <span class="loading-spinner"></span>
+        Memuat highlights pertandingan...
+      </div>
+    </div>
+
   </section>
-
 </div>
-
   <section class="seo-faq" id="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">Pertanyaan tentang Score808 Livescore</h2>
 
@@ -431,13 +441,7 @@ window.addEventListener("message", function(e) {
       iframe.style.height = e.data.height + "px";
     }
   });
-  window.addEventListener("message", function(e) {
-    if (e.origin !== "https://official.tigoals.my.id") return;
-    const iframe = document.getElementById("score808frame2");
-    if (e.data && e.data.height) {
-      iframe.style.height = e.data.height + "px";
-    }
-  });
+
 function setTab(el, tabId) {
 
   document.querySelectorAll('.tab-button').forEach(function(btn) {
